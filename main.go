@@ -4,8 +4,11 @@ import (
 	"fmt"
 	"go-demo-password/account"
 	"go-demo-password/account/outuput"
+	"go-demo-password/encrypter"
 	"go-demo-password/files"
 	"strings"
+
+	"github.com/joho/godotenv"
 )
 
 var menu = map[string]func(*account.VaultWithDb){
@@ -16,19 +19,23 @@ var menu = map[string]func(*account.VaultWithDb){
 }
 
 func main() {
+	err := godotenv.Load()
+	if err != nil {
+		fmt.Printf("don't find env file")
+	}
 
-	vault := account.NewVault(files.NewJsonDb("file.json"))
+	vault := account.NewVault(files.NewJsonDb("file.vault"), *encrypter.NewEncrypter())
 
 Menu:
 	for {
-		selectNumber := prompData([]string{
+		selectNumber := prompData(
 			"1. Create Account",
 			"2. Find Account by url",
 			"3. Find Account by Login",
 			"3. Delete Account",
 			"4. Exit",
 			"Select Menu",
-		})
+		)
 		menuFunc := menu[selectNumber]
 		if menuFunc == nil {
 			break Menu

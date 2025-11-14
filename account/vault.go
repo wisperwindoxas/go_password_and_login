@@ -2,6 +2,7 @@ package account
 
 import (
 	"encoding/json"
+	"go-demo-password/encrypter"
 	"strings"
 	"time"
 
@@ -28,7 +29,8 @@ type Vault struct {
 
 type VaultWithDb struct {
 	Vault
-	db Db
+	db  Db
+	enc encrypter.Encrypter
 }
 
 func (vault *Vault) ToBytes() ([]byte, error) {
@@ -39,7 +41,7 @@ func (vault *Vault) ToBytes() ([]byte, error) {
 	return file, nil
 }
 
-func NewVault(db Db) *VaultWithDb {
+func NewVault(db Db, enc encrypter.Encrypter) *VaultWithDb {
 	file, err := db.Read()
 	if err != nil {
 		return &VaultWithDb{
@@ -47,11 +49,15 @@ func NewVault(db Db) *VaultWithDb {
 				Accounts: []Account{},
 				UpdateAt: time.Now(),
 			},
-			db: db,
+			db:  db,
+			enc: enc,
 		}
 	}
+
+	data := enc.Decrypt(file)
 	var vault Vault
-	err = json.Unmarshal(file, &vault)
+	err = json.Unmarshal(data, &vault)
+	color.Green("Find %d accound", len(vault.Accounts))
 	if err != nil {
 		color.Red(err.Error())
 		return &VaultWithDb{
@@ -59,13 +65,15 @@ func NewVault(db Db) *VaultWithDb {
 				Accounts: []Account{},
 				UpdateAt: time.Now(),
 			},
-			db: db,
+			db:  db,
+			enc: enc,
 		}
 	}
 
 	return &VaultWithDb{
 		Vault: vault,
 		db:    db,
+		enc:   enc,
 	}
 
 }
@@ -110,8 +118,9 @@ func (vault *VaultWithDb) DeleteAccount(url string) bool {
 func (vault *VaultWithDb) save() {
 	vault.UpdateAt = time.Now()
 	data, err := vault.ToBytes()
+	encData := vault.enc.Encrypt(data)
 	if err != nil {
 		color.Red(err.Error())
 	}
-	vault.db.Write(data)
+	vault.db.Write(encData)
 }

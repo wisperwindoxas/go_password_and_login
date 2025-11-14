@@ -1,3 +1,5 @@
 .gitignore
 file.json
 .vscode
+/.env*
+/*.vault
