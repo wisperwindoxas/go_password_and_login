@@ -1,0 +1,54 @@
+{
+    "accounts": [
+        {
+            "login": "winkit",
+            "password": "hereofe",
+            "url": "https://nero.ne",
+            "createAt": "2025-11-10T12:51:53.95816+05:00",
+            "updateAt": "2025-11-10T12:51:53.958161+05:00"
+        },
+        {
+            "login": "turna",
+            "password": "yulbars1993",
+            "url": "https://jeron.ru",
+            "createAt": "2025-11-10T13:02:58.725796+05:00",
+            "updateAt": "2025-11-10T13:02:58.725796+05:00"
+        },
+        {
+            "login": "unkown",
+            "password": "MLjPerBH0jk0sVKB3?o3OXIvNUqZSyB4",
+            "url": "https://hero.com",
+            "createAt": "2025-11-11T11:27:59.243539+05:00",
+            "updateAt": "2025-11-11T11:27:59.243539+05:00"
+        },
+        {
+            "login": "memor",
+            "password": "Usv15haRq7Qcr5AEuOhhQGm4bcc$tO5s",
+            "url": "https://memor.ru",
+            "createAt": "2025-11-11T12:57:27.763415+05:00",
+            "updateAt": "2025-11-11T12:57:27.763415+05:00"
+        },
+        {
+            "login": "Aleks",
+            "password": "zxnUCg4rYWPmOetAHmR?6zYZl39L$6zJ",
+            "url": "https://alesk,com",
+            "createAt": "2025-11-12T11:45:23.677033+05:00",
+            "updateAt": "2025-11-12T11:45:23.677033+05:00"
+        },
+        {
+            "login": "wisper",
+            "password": "URedOL_zC_Yumw014?P1eZDp_4kTGzCu",
+            "url": "https://merkun.ru",
+            "createAt": "2025-11-13T12:30:19.932177+05:00",
+            "updateAt": "2025-11-13T12:30:19.932177+05:00"
+        },
+        {
+            "login": "wisper",
+            "password": "i3SH8SRBLauG0w6RdTZLsqc916PPnEV4",
+            "url": "https://herosn.com",
+            "createAt": "2025-11-13T12:38:50.367514+05:00",
+            "updateAt": "2025-11-13T12:38:50.367514+05:00"
+        }
+    ],
+    "updateAt": "2025-11-13T12:38:50.367536+05:00"
+}
